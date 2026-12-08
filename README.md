@@ -515,7 +515,7 @@ MCP 或天气集成验证必须在独立的显式流程中设置 `EXTERNAL_CALL_
 * [项目证据索引](docs/PROJECT_EVIDENCE.md)
 * [项目路线图](docs/ROADMAP.md)
 * [MCP 知识服务集成](docs/RAG_SERVICE_INTEGRATION.md)
-* [独立 MCP Knowledge Service](https://github.com/hyh0620/mcp-knowledge-service)
+* [独立 MCP Knowledge Service](https://github.com/lucius-ai-dev/mcp-knowledge-service)
 
 ## v1.0 发布与验收
 
@@ -536,4 +536,4 @@ v1.0 发布材料和验收记录包括自动化发布门禁、真实外部服务
 * [发布流程与验证清单](docs/RELEASE_CHECKLIST.md)
 * [v1.0 版本说明](docs/RELEASE_NOTES_V1.0.md)
 * [演示指南](docs/DEMO_GUIDE.md)
-* [GitHub Releases](https://github.com/hyh0620/ai-hair-salon-agent/releases)
+* [GitHub Releases](https://github.com/lucius-ai-dev/ai-hair-salon-agent/releases)

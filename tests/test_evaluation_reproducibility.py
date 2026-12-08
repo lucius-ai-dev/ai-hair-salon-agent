@@ -53,6 +53,7 @@ def test_dataset_conflict_setup_and_request_resolve_to_same_time():
     resolved = resolve_evaluation_cases(
         cases,
         evaluation_base_date="2026-08-03",
+        now=datetime(2026, 7, 24, 12, 0),
     )
     conflict = next(case for case in resolved.cases if case["id"] == "B007")
 
@@ -69,6 +70,7 @@ def test_dataset_resolver_leaves_non_date_text_unchanged():
     resolved = resolve_evaluation_cases(
         cases,
         evaluation_base_date="2026-08-03",
+        now=datetime(2026, 7, 24, 12, 0),
     )
 
     assert resolved.cases[0]["input"] == "染发后怎么护理？"
@@ -82,6 +84,7 @@ def test_dataset_resolver_rejects_unknown_placeholder():
         resolve_evaluation_cases(
             [{"id": "bad", "input": "{{EVAL_DATE_UNKNOWN}}"}],
             evaluation_base_date="2026-08-03",
+            now=datetime(2026, 7, 24, 12, 0),
         )
 
 

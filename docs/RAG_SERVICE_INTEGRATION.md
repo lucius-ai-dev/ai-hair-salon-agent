@@ -1,6 +1,6 @@
 # MCP 知识服务集成
 
-AI Hair Salon Agent 将非结构化知识咨询委托给独立的 [MCP Knowledge Service](https://github.com/hyh0620/mcp-knowledge-service)。
+AI Hair Salon Agent 将非结构化知识咨询委托给独立的 [MCP Knowledge Service](https://github.com/lucius-ai-dev/mcp-knowledge-service)。
 
 职责关系：
 

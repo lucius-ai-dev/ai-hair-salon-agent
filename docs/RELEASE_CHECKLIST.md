@@ -1,6 +1,6 @@
 # v1.0 发布流程与验证清单
 
-本文件是可重复使用的版本发布流程模板。每次发布应在独立的实际执行记录中勾选结果；仓库中的空复选框不代表当前版本验收失败。当前 v1.0 验收摘要见 [`../README.md`](../README.md) 和 [`RELEASE_NOTES_V1.0.md`](RELEASE_NOTES_V1.0.md)，正式版本状态以 [GitHub Releases](https://github.com/hyh0620/ai-hair-salon-agent/releases) 为准。
+本文件是可重复使用的版本发布流程模板。每次发布应在独立的实际执行记录中勾选结果；仓库中的空复选框不代表当前版本验收失败。当前 v1.0 验收摘要见 [`../README.md`](../README.md) 和 [`RELEASE_NOTES_V1.0.md`](RELEASE_NOTES_V1.0.md)，正式版本状态以 [GitHub Releases](https://github.com/lucius-ai-dev/ai-hair-salon-agent/releases) 为准。
 
 只有全部门禁通过，并完成明确隔离的真实外部服务验收后，才可以创建版本标签（Tag）和 GitHub 版本发布（Release）。
 
