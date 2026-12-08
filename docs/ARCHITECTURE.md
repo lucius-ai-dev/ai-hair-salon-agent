@@ -217,7 +217,7 @@ BEGIN IMMEDIATE
 
 ## 基于 MCP 的 RAG 知识咨询
 
-主项目是 MCP 客户端（Client），独立 [MCP Knowledge Service](https://github.com/hyh0620/mcp-knowledge-service) 是 MCP 服务端（Server）：
+主项目是 MCP 客户端（Client），独立 [MCP Knowledge Service](https://github.com/lucius-ai-dev/mcp-knowledge-service) 是 MCP 服务端（Server）：
 
 ```text
 ConsultantAgent

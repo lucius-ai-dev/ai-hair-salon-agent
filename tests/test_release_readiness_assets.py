@@ -106,7 +106,7 @@ def test_readme_links_release_and_demo_documents() -> None:
         "docs/DEMO_RUNBOOK.md",
         "docs/PROJECT_EVIDENCE.md",
         "docs/ROADMAP.md",
-        "https://github.com/hyh0620/ai-hair-salon-agent/releases",
+        "https://github.com/lucius-ai-dev/ai-hair-salon-agent/releases",
     )
 
     assert all(link in content for link in required_links)
