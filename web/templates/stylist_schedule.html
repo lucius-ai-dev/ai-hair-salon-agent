@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>发型师排班管理</title>
+    <title>门店排班</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         * {
@@ -312,6 +312,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/static/studio-pages.css">
 </head>
 <body>
     <div class="container">
@@ -327,8 +328,8 @@
             <div class="schedule-info">
                 <h3><i class="fas fa-clock"></i> 营业时间说明</h3>
                 <p>所选日期：{{ selected_date }}（北京时间）</p>
-                <p>工作时间：10:00 - 21:00 （共11小时）</p>
-                <p>红色区域表示已预约时间段，空白区域为可预约时间</p>
+                <p>工作时间：{{ hours[0] }}:00 - {{ hours[1] }}:00</p>
+                <p>有色区块表示已预约，具体空档需结合服务时长查询。</p>
                 <div class="date-controls">
                     <a href="/stylist-schedule?date={{ previous_date }}">上一天</a>
                     <a href="/stylist-schedule?date={{ today }}">今天</a>
@@ -342,7 +343,7 @@
             <div class="time-legend">
                 <div class="legend-item">
                     <i class="fas fa-clock"></i>
-                    <span>10:00 开始营业</span>
+                    <span>{{ hours[0] }}:00 开始营业</span>
                 </div>
                 <div class="legend-item">
                     <span class="legend-dot"></span>
@@ -350,23 +351,24 @@
                 </div>
                 <div class="legend-item">
                     <i class="fas fa-moon"></i>
-                    <span>21:00 结束营业</span>
+                    <span>{{ hours[1] }}:00 结束营业</span>
                 </div>
             </div>
             
             <div class="timeline-container">
-                {% if schedule and schedule|length > 0 %}
+                {% if error %}<p role="alert">{{ error }}</p>
+                {% elif schedule and schedule|length > 0 %}
                     {% for stylist in schedule %}
-                    <div class="timeline-row">
+                    <div class="timeline-row" id="stylist-{{ stylist.id }}">
                         <div class="info">
                             <div class="stylist-name">{{ stylist.name }}</div>
-                            <div class="stylist-id">ID: {{ stylist.id }}</div>
+                            <div class="period-list">{% for period in stylist.busy_periods %}<span>{{ period.start }}–{{ period.end }}</span>{% else %}当日暂无预约{% endfor %}</div>
                         </div>
                         <div class="timeline">
                             <!-- 时间刻度标记 -->
                             <div class="time-markers">
-                                {% for hour in range(10, 22) %}
-                                    {% set left = ((hour - 10) / 11) * 100 %}
+                                {% for hour in range(hours[0], hours[1] + 1) %}
+                                    {% set left = ((hour - hours[0]) / (hours[1] - hours[0])) * 100 %}
                                     <div class="time-marker" style="left: {{ left }}%;"></div>
                                 {% endfor %}
                             </div>
@@ -377,8 +379,8 @@
                             {% set end = period.end.split(':') %}
                             {% set start_minutes = (start[0]|int) * 60 + (start[1]|int) %}
                             {% set end_minutes = (end[0]|int) * 60 + (end[1]|int) %}
-                            {% set base_minutes = 10 * 60 %}
-                            {% set total_minutes = (21 - 10) * 60 %}
+                            {% set base_minutes = hours[0] * 60 %}
+                            {% set total_minutes = (hours[1] - hours[0]) * 60 %}
                             {% set left = ((start_minutes - base_minutes) / total_minutes) * 100 %}
                             {% set width = ((end_minutes - start_minutes) / total_minutes) * 100 %}
                             <div class="busy-block" style="left:{{ left }}%;width:{{ width }}%;" title="开始：{{ period.start }}；结束：{{ period.end }}；预约编号：{{ period.appointment_id }}；排班编号：{{ period.schedule_id }}">

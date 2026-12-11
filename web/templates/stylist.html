@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>发型师状态管理</title>
+    <title>门店发型师</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         * {
@@ -233,6 +233,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/static/studio-pages.css">
 </head>
 <body>
     <div class="container">
@@ -241,7 +242,7 @@
                 <i class="fas fa-users"></i>
                 发型师状态管理
             </h2>
-            <p>实时查看发型师工作状态和个人信息</p>
+            <p>查看服务专长，按日期查询档期</p>
         </div>
         
         <div class="content">
@@ -291,10 +292,7 @@
                             </td>
                             <td>{{ stylist.specialties or '标准' }}</td>
                             <td>
-                                <span class="status-badge status-available">
-                                    <i class="fas fa-check-circle"></i>
-                                    可预约
-                                </span>
+                                <a class="status-badge status-available" href="/stylist-schedule#stylist-{{ stylist.id }}">查看排班</a>
                             </td>
                         </tr>
                         {% endfor %}

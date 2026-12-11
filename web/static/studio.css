@@ -1,0 +1,90 @@
+:root {
+    --ink: #1e2924;
+    --green: #174936;
+    --paper: #f7f8f4;
+    --line: #d9dfd5;
+    --muted: #526056;
+    --accent: #c8eb76;
+}
+* { box-sizing: border-box; }
+body.studio-home {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+.studio-home button, .studio-home input { font: inherit; }
+.studio-home button { cursor: pointer; color: inherit; }
+.studio-home button:disabled { cursor: wait; opacity: .55; }
+.studio-home [hidden] { display: none !important; }
+.studio-home :focus-visible { outline: 3px solid #608b21; outline-offset: 3px; }
+.masthead, .studio-footer, .workspace { width: min(1160px, 94%); margin-inline: auto; }
+.masthead, .studio-footer, .desk-title, .account-bar, .menu-heading {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.masthead { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.wordmark { font: bold 29px Georgia, serif; text-decoration: none; color: var(--green); }
+.wordmark span { color: #72992b; }
+.masthead nav, .studio-footer nav, .account-actions, .suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+.masthead nav a, .studio-footer a { color: inherit; text-decoration: none; padding: 5px 10px; }
+.masthead nav a[aria-current], .masthead nav a:hover, .studio-footer a:hover { background: #e5eddc; border-radius: 5px; }
+.workspace { display: grid; grid-template-columns: minmax(260px, .76fr) minmax(0, 1.7fr); gap: 28px; padding: 28px 0; align-items: start; }
+.service-menu { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: white; }
+.service-menu img { width: 100%; height: auto; aspect-ratio: 1.8; object-fit: cover; display: block; }
+.menu-heading { padding: 18px 20px 10px; flex-wrap: wrap; }
+.menu-heading h2 { font-size: 21px; margin: 0; }
+.menu-heading span, .service-menu small, .studio-footer, .account-summary span, .welcome > p { color: var(--muted); }
+.menu-heading span, .studio-footer { font-size: 13px; }
+.service-menu ul { list-style: none; margin: 0; padding: 0 20px 12px; }
+.service-menu button { width: 100%; display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; background: white; border: 0; border-top: 1px solid var(--line); padding: 10px 0; text-align: left; }
+.service-menu button:hover { background: var(--paper); }
+.service-menu b { color: var(--green); font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
+.chat-container { display: flex; flex-direction: column; height: clamp(530px, 72dvh, 800px); min-width: 0; background: white; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.desk-title { padding: 20px 24px; background: var(--green); color: white; }
+.desk-title h1 { font-size: 22px; margin: 0; }
+#clear-btn { background: transparent; border: 1px solid #80a492; color: white; border-radius: 5px; padding: 5px 10px; }
+.account-bar { background: #f2f5ee; padding: 10px 24px; border-bottom: 1px solid var(--line); }
+.account-summary { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
+.account-summary span { display: block; font-size: 12px; }
+.account-actions { flex-wrap: nowrap; flex-shrink: 0; }
+.account-btn, .suggestions button, .auth-close { border: 1px solid var(--line); border-radius: 5px; background: white; padding: 5px 10px; }
+.account-btn.primary { background: var(--green); color: white; }
+.chat-content { padding: 22px 24px; overflow-y: auto; flex: 1; min-height: 0; }
+.welcome { padding: 18px 0 24px; }
+.welcome h2 { font-size: 30px; margin: 5px 0; }
+.welcome p { margin: 0; }
+.welcome .assistant-label { font-size: 13px; font-weight: 650; color: var(--green); }
+.suggestions { margin-top: 18px; }
+.suggestions button { background: #f4f7ed; padding: 8px 12px; font-size: 14px; }
+.message { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0; }
+.message.user { flex-direction: row-reverse; }
+.avatar { border-radius: 5px; padding: 3px 8px; background: #e3eccf; color: var(--green); font-weight: bold; }
+.bubble { background: #f2f5ef; padding: 10px 14px; border-radius: 7px; max-width: 86%; overflow-wrap: anywhere; }
+.message.user .bubble { background: var(--green); color: white; white-space: pre-wrap; }
+.bot-thought { font-size: 12px; color: var(--muted); }
+.bot-error, .auth-error { color: #a23124; }
+.bot-success { color: var(--green); }
+.typing-indicator { display: none; padding: 2px 16px; font-size: 13px; }
+.input-area { padding: 16px 24px; border-top: 1px solid var(--line); }
+#chat-form { display: flex; gap: 8px; }
+#user-input, .auth-field input { min-width: 0; border: 1px solid #a7b5a6; border-radius: 6px; padding: 12px; }
+#user-input { flex: 1; }
+#send-btn { border: 0; background: var(--accent); border-radius: 6px; padding: 0 20px; font-weight: bold; }
+.studio-footer { padding: 14px 0 24px; border-top: 1px solid var(--line); }
+.auth-modal { position: fixed; inset: 0; background: #12281eb3; display: grid; place-items: center; padding: 16px; z-index: 5; }
+.auth-dialog { background: white; border-radius: 8px; padding: 24px; width: min(100%, 400px); max-height: 90dvh; overflow: auto; }
+.auth-dialog-header { display: flex; align-items: center; justify-content: space-between; }
+.auth-dialog h2 { margin: 0; }
+.auth-form, .auth-field { display: grid; gap: 8px; }
+.auth-form { gap: 14px; margin-top: 18px; }
+.auth-note { margin: 0; color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) {
+    .workspace { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 14px 0; }
+    .service-menu { grid-row: 2; }
+    .service-menu img { aspect-ratio: 3; }
+    .chat-container { height: clamp(420px, 70dvh, 620px); }
+    .desk-title, .chat-content, .input-area, .account-bar { padding-inline: 14px; }
+    .masthead { padding: 12px 0; }
+    .wordmark { font-size: 23px; }
+    .masthead nav { gap: 0; font-size: 14px; }
+    .masthead nav a { padding-inline: 6px; }
+    .studio-footer { flex-wrap: wrap; }
+}

@@ -1,5 +1,5 @@
 from typing import List, Dict, Any, Optional
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 from ..base.interfaces import BaseStylistRepository, BaseScheduleRepository
@@ -200,6 +200,20 @@ class StylistRepository(BaseStylistRepository, BaseScheduleRepository):
         session.add(schedule)
         session.flush()
         return int(schedule.id)
+
+    def busy_schedules_by_stylist(self, selected_date: date) -> Dict[int, list]:
+        start = datetime.combine(selected_date, datetime.min.time())
+        end = datetime.combine(selected_date, datetime.max.time())
+        with self.session_manager.session_scope() as session:
+            schedules = session.query(StylistSchedule).filter(
+                StylistSchedule.status == "busy",
+                StylistSchedule.start_time >= start,
+                StylistSchedule.end_time <= end,
+            ).order_by(StylistSchedule.stylist_id, StylistSchedule.start_time, StylistSchedule.id)
+            grouped = {}
+            for row in schedules:
+                grouped.setdefault(row.stylist_id, []).append(self._schedule_to_dict(row))
+            return grouped
 
     def get_stylist_schedules(self, stylist_id: int, date: datetime) -> List[Dict[str, Any]]:
         """

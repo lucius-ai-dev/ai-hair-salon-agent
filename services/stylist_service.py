@@ -95,6 +95,9 @@ class StylistService:
     def get_stylist_by_id(self, stylist_id: int) -> Dict[str, Any]:
         return self.db.stylists.get_stylist_by_id(stylist_id)
 
+    def busy_schedules_by_stylist(self, selected_date):
+        return self.db.stylists.busy_schedules_by_stylist(selected_date)
+
     def get_stylist_schedules(self, stylist_id: int, date) -> List[Dict[str, Any]]:
         return self.db.stylists.get_stylist_schedules(stylist_id, date)
 
