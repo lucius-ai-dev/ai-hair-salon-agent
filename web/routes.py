@@ -3,12 +3,14 @@ Web界面路由
 
 处理前端页面渲染和聊天功能
 """
-from datetime import date, timedelta
+from datetime import date
 
 from fastapi import APIRouter, Depends, Query, Request
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, StreamingResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
+from config.time_config import time_config
+from services.service_catalog import all_services
 from api.chat_handler import (
     ProcessUserInput_stream,
     get_chat_session_registry,
@@ -55,7 +57,11 @@ async def read_root(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="index.html",
-        context={"csrf_cookie_name": AuthConfig.from_env().csrf_cookie_name},
+        context={
+            "csrf_cookie_name": AuthConfig.from_env().csrf_cookie_name,
+            "services": all_services(),
+            "hours": time_config.get_business_hours(),
+        },
     )
 
 
@@ -224,10 +230,17 @@ async def stylist_schedule_page(
     selected_date: date | None = Query(default=None, alias="date"),
 ):
     """发型师排班页面"""
+    today = time_config.today().date()
+    target_date = selected_date or today
+    context = {
+        "selected_date": target_date.isoformat(),
+        "previous_date": date.fromordinal(max(1, target_date.toordinal() - 1)).isoformat(),
+        "next_date": date.fromordinal(min(date.max.toordinal(), target_date.toordinal() + 1)).isoformat(),
+        "today": today.isoformat(),
+        "hours": time_config.get_business_hours(),
+    }
     try:
         from api.stylist import build_stylist_schedules
-        from config.time_config import time_config
-        target_date = selected_date or time_config.today().date()
         schedules_data = build_stylist_schedules(target_date)
         schedule = [
             {
@@ -238,32 +251,12 @@ async def stylist_schedule_page(
             for item in schedules_data.stylists
         ]
         
-        return templates.TemplateResponse(
-            request=request,
-            name="stylist_schedule.html",
-            context={
-                "schedule": schedule,
-                "selected_date": target_date.isoformat(),
-                "previous_date": (target_date - timedelta(days=1)).isoformat(),
-                "next_date": (target_date + timedelta(days=1)).isoformat(),
-                "today": time_config.today().date().isoformat(),
-            },
-        )
-    except Exception as e:
-        logger.error(f"加载发型师排班数据失败: {str(e)}")
-        fallback_date = selected_date or date.today()
-        return templates.TemplateResponse(
-            request=request,
-            name="stylist_schedule.html",
-            context={
-                "schedule": [],
-                "error": str(e),
-                "selected_date": fallback_date.isoformat(),
-                "previous_date": (fallback_date - timedelta(days=1)).isoformat(),
-                "next_date": (fallback_date + timedelta(days=1)).isoformat(),
-                "today": date.today().isoformat(),
-            },
-        )
+        context["schedule"] = schedule
+    except Exception:
+        logger.exception("加载发型师排班数据失败")
+        context.update(schedule=[], error="排班暂时无法读取，请刷新重试。")
+    return templates.TemplateResponse(request=request, name="stylist_schedule.html", context=context)
+
 
 @router.get("/user_behavior_analysis", response_class=HTMLResponse, summary="用户行为分析页面")
 async def user_behavior_analysis_page(request: Request):
@@ -277,71 +270,10 @@ async def user_behavior_analysis_page(request: Request):
     )
 
 @router.get("/admin", response_class=HTMLResponse, summary="系统管理页面")
-async def admin_dashboard(request: Request):
-    """系统管理仪表板"""
-    try:
-        # 通过API层获取系统状态信息
-        from api.stylist import get_all_stylists
-        
-        # 获取发型师数据
-        stylists = await get_all_stylists()
-        
-        # 数据库信息
-        db_info = {
-            "knowledge_backend": "外部 MCP Knowledge Service",
-            "rag_collection": "salon_knowledge",
-            "stylists_count": len(stylists),
-        }
-        
-        return templates.TemplateResponse(
-            request=request,
-            name="admin_dashboard.html",
-            context={
-                "db_info": db_info,
-                "stylists": stylists[:5],  # 只显示前5个发型师
-            },
-        )
-    except Exception as e:
-        return templates.TemplateResponse(
-            request=request,
-            name="admin_dashboard.html",
-            context={
-                "db_info": {},
-                "stylists": [],
-                "error": str(e),
-            },
-        )
+async def admin_dashboard():
+    return RedirectResponse("/status", status_code=307)
 
-@router.get("/admin/database", response_class=HTMLResponse, summary="数据库管理页面")
-async def database_admin_page(request: Request):
-    """数据库管理页面"""
-    try:
-        # 通过API层获取数据库统计信息
-        from api.stylist import get_all_stylists
-        
-        # 获取发型师数据
-        stylists = await get_all_stylists()
-        
-        stats = {
-            "knowledge_backend": "外部 MCP Knowledge Service",
-            "rag_collection": "salon_knowledge",
-            "stylists": len(stylists),
-            "appointments": 0  # TODO: 通过API获取预约数量
-        }
-        
-        return templates.TemplateResponse(
-            request=request,
-            name="database_admin.html",
-            context={
-                "stats": stats,
-            },
-        )
-    except Exception as e:
-        return templates.TemplateResponse(
-            request=request,
-            name="database_admin.html",
-            context={
-                "stats": {},
-                "error": str(e),
-            },
-        )
+
+@router.get("/admin/database", response_class=HTMLResponse, summary="数据库状态页面")
+async def database_admin_page():
+    return RedirectResponse("/status#database", status_code=307)

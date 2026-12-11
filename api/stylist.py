@@ -63,9 +63,9 @@ def _service():
 def build_stylist_schedules(selected_date: date) -> AllStylistSchedulesResponse:
     """Read one day's schedule directly from the configured SQLite database."""
     stylist_service = _service()
+    schedules_by_stylist = stylist_service.busy_schedules_by_stylist(selected_date)
     stylists = []
     for stylist in stylist_service.get_all_stylists():
-        schedules = stylist_service.get_stylist_schedules(stylist["id"], selected_date)
         busy_periods = [
             BusyPeriodResponse(
                 schedule_id=item["id"],
@@ -74,8 +74,7 @@ def build_stylist_schedules(selected_date: date) -> AllStylistSchedulesResponse:
                 end=item["end_time"].strftime("%H:%M"),
                 status=item["status"],
             )
-            for item in schedules
-            if item.get("status") == "busy"
+            for item in schedules_by_stylist.get(stylist["id"], [])
         ]
         stylists.append(
             StylistDayScheduleResponse(

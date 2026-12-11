@@ -1,0 +1,31 @@
+body { background: #f7f8f4; color: #1e2924; }
+.container { border: 1px solid #d9dfd5; border-radius: 8px; box-shadow: none; background: white; }
+.header, .analysis-card { background: #174936; }
+.header::before, .analysis-card::before { content: none; }
+.header h2 { justify-content: flex-start; }
+.header { text-align: left; }
+.stat-card, .table-container, .schedule-info, .timeline-row, .analysis-card { border-radius: 8px; box-shadow: none; }
+.stat-card { background: #f2f5ee; color: #253c2b; border: 1px solid #d9dfd5; }
+.stat-card:hover, .nav-btn:hover { transform: none; }
+thead, th, .nav-btn, .date-controls button { background: #174936; color: white; }
+.date-controls a, .gender-badge, .status-badge { background: #edf3e6; color: #244b33; }
+.schedule-info { background: #f2f5ee; border-color: #d9dfd5; }
+.schedule-info h3, .stat-value.primary, .stat-card i { color: #23503a; }
+.busy-block, .legend-dot { background: #aa4537; }
+.timeline { background: #edf1e9; }
+.period-list { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; color: #526056; }
+.period-list span { white-space: nowrap; }
+@media (max-width: 768px) {
+    .timeline-row .info { text-align: left; }
+    .timeline-row .timeline { flex: none; height: 18px; }
+    .timeline .busy-block { font-size: 0; }
+    .timeline .busy-block i { display: none; }
+}
+.timeline-row:target { outline: 2px solid #3b6a4d; }
+.nav-btn { border-radius: 5px; box-shadow: none; }
+@media (max-width: 600px) {
+    body { padding: 8px; }
+    .content, .header { padding: 16px; }
+    .table-container { overflow-x: auto; }
+    .date-controls { flex-wrap: wrap; }
+}
